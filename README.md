@@ -18,4 +18,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 cat out/entry.txt
 ```
 
-Node 22, standard library only, no network, no secrets.
+Node 22, standard library only, no network, no secrets. The program validates
+the line against the 1–140 character gate (code points, as the scorer counts
+them) before writing, and reads the file back afterwards to catch a partial
+or altered write here instead of on the grader.
